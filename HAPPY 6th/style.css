@@ -1,0 +1,1020 @@
+
+/* =====================================
+   RESET & PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #fff3f5;
+    color: #805968;
+    font-family: Georgia, serif;
+}
+
+/* =====================================
+   BACKGROUND GARDEN
+===================================== */
+
+.garden-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 15% 15%, #ffe0e9 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 75%, #f9dce7 0%, transparent 45%),
+        linear-gradient(135deg, #fff8f6, #fce8ee, #fff5f2);
+}
+
+.main-content {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================
+   FLOWER DECORATIONS
+===================================== */
+
+.flower {
+    position: fixed;
+    z-index: 1;
+    opacity: 0.65;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 8px rgba(180, 100, 130, 0.12));
+    animation: flowerFloat 7s ease-in-out infinite;
+}
+
+.flower-one {
+    top: 8%;
+    left: 4%;
+    font-size: 48px;
+}
+
+.flower-two {
+    top: 35%;
+    right: 3%;
+    font-size: 42px;
+    animation-delay: 1s;
+}
+
+.flower-three {
+    bottom: 15%;
+    left: 5%;
+    font-size: 38px;
+    animation-delay: 2s;
+}
+
+.flower-four {
+    top: 65%;
+    right: 7%;
+    font-size: 45px;
+    animation-delay: 3s;
+}
+
+.flower-five {
+    top: 85%;
+    left: 25%;
+    font-size: 32px;
+    animation-delay: 1.5s;
+}
+
+.flower-six {
+    top: 12%;
+    right: 18%;
+    font-size: 35px;
+    animation-delay: 2.5s;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-13px) rotate(6deg);
+    }
+}
+
+/* =====================================
+   FLOATING HEARTS & PETALS
+===================================== */
+
+.floating-hearts,
+.floating-petals {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #e98ead;
+    pointer-events: none;
+    animation: heartRise linear forwards;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    pointer-events: none;
+    animation: petalFall linear forwards;
+}
+
+@keyframes heartRise {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes petalFall {
+    to {
+        transform: translateY(110vh) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   LOVE LETTER CARDS
+===================================== */
+
+.greeting,
+.letter-section,
+.promise-section,
+.secret-section {
+    width: min(90%, 680px);
+    margin: 60px auto;
+    padding: 40px 35px;
+
+    position: relative;
+    text-align: center;
+
+    background: rgba(255, 252, 250, 0.91);
+    border: 1px solid rgba(231, 174, 190, 0.5);
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 40px rgba(190, 120, 145, 0.13),
+        inset 0 0 25px rgba(255, 224, 233, 0.25);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.greeting {
+    margin-top: 80px;
+}
+
+.secret-section {
+    margin-bottom: 100px;
+}
+
+.greeting::before,
+.letter-section::before,
+.promise-section::before,
+.secret-section::before {
+    content: "✿  ♡  ✿";
+    display: block;
+    color: #d99bad;
+    font-size: 19px;
+    letter-spacing: 9px;
+    margin-bottom: 20px;
+}
+
+.greeting::after,
+.letter-section::after,
+.promise-section::after {
+    content: "❀";
+    display: block;
+    color: #e5a7b8;
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+.secret-section::after {
+    content: "♡";
+    display: block;
+    color: #e5a7b8;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+/* =====================================
+   HEADINGS & LETTER TEXT
+===================================== */
+
+.eyebrow {
+    color: #b66c86;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #a85c75;
+    font-size: clamp(42px, 9vw, 76px);
+    line-height: 1.15;
+    font-weight: normal;
+    animation: appear 1.5s ease;
+}
+
+h1 span {
+    color: #d98da9;
+    font-style: italic;
+}
+
+.subtitle {
+    color: #a76d82;
+    font-size: 15px;
+    margin-top: 22px;
+    line-height: 1.7;
+}
+
+.letter-section h2,
+.promise-section h2,
+.secret-section h2 {
+    color: #bd7189;
+    margin-bottom: 28px;
+    font-weight: normal;
+}
+
+.section-label {
+    color: #c58a9b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.letter-section p,
+.promise-section p,
+.greeting p:not(.eyebrow):not(.subtitle) {
+    color: #755661;
+    font-size: 16px;
+    line-height: 2;
+    text-align: left;
+    margin: 22px 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   SCROLL REVEAL
+===================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   CARD HOVER
+===================================== */
+
+.letter-section,
+.promise-section {
+    transition: box-shadow 0.4s ease;
+}
+
+.letter-section:hover,
+.promise-section:hover {
+    box-shadow:
+        0 18px 45px rgba(190, 115, 140, 0.2),
+        inset 0 0 25px rgba(255, 224, 233, 0.25);
+}
+
+/* =====================================
+   SECRET MESSAGE
+===================================== */
+
+.secret-message {
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 20px;
+    background: #fff0f4;
+    animation: revealSecret 1s ease;
+}
+
+.secret-message[hidden] {
+    display: none;
+}
+
+.secret-message h2 {
+    color: #bd7189;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.secret-message p {
+    color: #9d6076;
+    line-height: 2;
+}
+
+@keyframes revealSecret {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   BLOOMING FLOWERS
+===================================== */
+
+.growing-flower {
+    position: absolute;
+    font-size: 25px;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 3px 5px rgba(190, 110, 140, 0.2));
+    animation: bloomIn 1.5s ease forwards;
+}
+
+@keyframes bloomIn {
+    from {
+        opacity: 0;
+        transform: scale(0) rotate(-40deg);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* =====================================
+   PARTICLE LOVE HEART
+===================================== */
+
+.love-heart-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px auto;
+}
+
+#loveHeart {
+    width: min(100%, 620px);
+    height: 520px;
+    display: block;
+    cursor: pointer;
+    touch-action: manipulation;
+    outline-offset: 5px;
+}
+
+#loveHeart:focus-visible {
+    outline: 2px solid #d98da9;
+    border-radius: 16px;
+}
+
+.heart-hint {
+    color: #bd8195;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    #loveHeart {
+        width: 100%;
+        height: 340px;
+    }
+}
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+    .greeting,
+    .letter-section,
+    .promise-section,
+    .secret-section {
+        width: 92%;
+        padding: 30px 23px;
+        margin: 35px auto;
+    }
+
+    .greeting {
+        margin-top: 45px;
+    }
+
+    .secret-section {
+        margin-bottom: 65px;
+    }
+
+    .letter-section p,
+    .promise-section p,
+    .greeting p:not(.eyebrow):not(.subtitle) {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .flower {
+        opacity: 0.45;
+    }
+
+    .flower-one { font-size: 32px; }
+    .flower-two { font-size: 29px; }
+    .flower-three { font-size: 27px; }
+    .flower-four { font-size: 30px; }
+    .flower-five { font-size: 24px; }
+    .flower-six { font-size: 26px; }
+
+    #loveHeart {
+        height: 300px;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =====================================
+   THE FINAL LOVE CONFESSION
+===================================== */
+
+.secret-message {
+    text-align: center;
+    padding: 35px 25px;
+    overflow: hidden;
+}
+
+.secret-kicker {
+    color: #c58a9e;
+    font-size: 11px;
+    letter-spacing: 4px;
+    animation: softAppear 1s ease both;
+}
+
+.secret-opening {
+    color: #bd7189;
+    font-size: 27px;
+    font-weight: normal;
+    margin: 22px 0;
+    animation: softAppear 1.3s ease 0.5s both;
+}
+
+.secret-body {
+    color: #9d6076;
+    font-size: 16px;
+    line-height: 2;
+    margin: 18px auto;
+    animation: softAppear 1.3s ease 1.3s both;
+}
+
+.second-line {
+    animation-delay: 2s;
+}
+
+.third-line {
+    animation-delay: 2.7s;
+}
+
+.wifie-note {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 23px;
+    border-radius: 30px;
+    background: #ffe5ed;
+    color: #bd7189;
+    font-size: 17px;
+    box-shadow: 0 5px 20px rgba(190, 105, 140, 0.12);
+    animation:
+        softAppear 1s ease 3.5s both,
+        wifieFloat 3s ease-in-out 4.5s infinite;
+}
+
+@keyframes softAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wifieFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* =====================================
+   AMY'S LITTLE HIDDEN PRESENCE
+===================================== */
+
+.amy-particle {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+
+    color: #bd7189;
+    font-family: Georgia, serif;
+    font-style: italic;
+    letter-spacing: 2px;
+
+    opacity: 0;
+    text-shadow: 0 0 10px rgba(219, 143, 169, 0.25);
+
+    animation: amyDrift 11s ease-in-out forwards;
+}
+
+@keyframes amyDrift {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    20% {
+        opacity: var(--amy-opacity);
+    }
+
+    65% {
+        opacity: var(--amy-opacity);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+}
+
+/* =====================================
+   A LITTLE SIGNATURE FOR AMY
+===================================== */
+
+.love-signature {
+    text-align: center;
+    margin: 20px auto 45px;
+    padding: 20px;
+    animation: signatureAppear 2s ease both;
+}
+
+.love-signature p {
+    color: #bd899b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.love-signature span {
+    display: inline-block;
+    color: #b76e86;
+    font-family: "Segoe Script", "Brush Script MT", cursive;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transform: rotate(-3deg);
+    text-shadow: 0 4px 18px rgba(190, 105, 140, 0.2);
+}
+
+@keyframes signatureAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.love-signature p {
+    color: #c18b9e;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+/* =====================================
+   FINAL POLISH — SOFT ROMANTIC FINISH
+===================================== */
+
+/* Softer overall page */
+body {
+    background: #fff5f6;
+    color: #795765;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* More refined cards */
+.greeting,
+.letter-section,
+.promise-section,
+.secret-section {
+    width: min(92%, 700px);
+    padding: clamp(28px, 5vw, 45px);
+
+    background: rgba(255, 253, 251, 0.88);
+    border: 1px solid rgba(224, 171, 188, 0.42);
+    border-radius: 28px;
+
+    box-shadow:
+        0 18px 50px rgba(170, 105, 130, 0.10),
+        0 3px 12px rgba(190, 120, 145, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition:
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* Gentle card interaction */
+@media (hover: hover) {
+    .greeting:hover,
+    .letter-section:hover,
+    .promise-section:hover,
+    .secret-section:hover {
+        border-color: rgba(210, 150, 170, 0.65);
+        box-shadow:
+            0 22px 55px rgba(170, 105, 130, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+}
+
+/* Heading refinement */
+h1 {
+    letter-spacing: -1.5px;
+}
+
+h1 span {
+    text-shadow: 0 5px 22px rgba(217, 141, 169, 0.16);
+}
+
+.letter-section h2,
+.promise-section h2,
+.secret-section > h2 {
+    font-size: clamp(23px, 4vw, 29px);
+    letter-spacing: 0.3px;
+}
+
+/* More comfortable reading */
+.letter-section p,
+.promise-section p,
+.greeting p:not(.eyebrow):not(.subtitle) {
+    font-size: 16px;
+    line-height: 2.05;
+    letter-spacing: 0.12px;
+}
+
+/* Elegant little section labels */
+.section-label,
+.eyebrow {
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* Softer decorations */
+.greeting::before,
+.letter-section::before,
+.promise-section::before,
+.secret-section::before {
+    opacity: 0.8;
+}
+
+.flower {
+    filter: drop-shadow(0 7px 12px rgba(180, 100, 130, 0.10));
+}
+
+/* Secret message refinement */
+.secret-message {
+    background:
+        radial-gradient(
+            ellipse at top,
+            #fffafd 0%,
+            #fff0f4 75%
+        );
+    border: 1px solid rgba(225, 170, 190, 0.35);
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(190, 120, 145, 0.09);
+}
+
+.wifie-note {
+    border: 1px solid rgba(225, 170, 190, 0.35);
+    letter-spacing: 0.4px;
+}
+
+/* Heart canvas */
+#loveHeart {
+    max-width: 100%;
+}
+
+/* Signature refinement */
+.love-signature {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 500px);
+    margin: 10px auto 65px;
+    padding: 25px 15px 35px;
+}
+
+.love-signature p {
+    color: #c18b9e;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.love-signature span {
+    color: #b76e86;
+    font-family: "Segoe Script", "Brush Script MT", cursive;
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 18px rgba(190, 105, 140, 0.2);
+}
+
+/* Mobile finishing */
+@media (max-width: 600px) {
+    .greeting,
+    .letter-section,
+    .promise-section,
+    .secret-section {
+        width: 94%;
+        padding: 28px 22px;
+        border-radius: 23px;
+        margin: 30px auto;
+    }
+
+    .greeting {
+        margin-top: 35px;
+    }
+
+    .letter-section p,
+    .promise-section p,
+    .greeting p:not(.eyebrow):not(.subtitle) {
+        font-size: 15px;
+        line-height: 1.95;
+    }
+
+    #loveHeart {
+        height: 300px;
+    }
+
+    .secret-opening {
+        font-size: 24px;
+    }
+
+    .secret-body {
+        font-size: 15px;
+    }
+
+    .love-signature {
+        margin-bottom: 40px;
+    }
+}
+/* =====================================
+   VINTAGE LOVE JOURNAL CARDS
+===================================== */
+
+.greeting,
+.letter-section,
+.promise-section,
+.secret-section {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        radial-gradient(circle at 8% 8%,
+            rgba(229, 173, 190, 0.22), transparent 25%),
+        radial-gradient(circle at 92% 92%,
+            rgba(229, 173, 190, 0.20), transparent 28%),
+        linear-gradient(135deg, #fffdf8, #fff7f4 55%, #fffaf8);
+
+    border: 1px solid #dfb6c2;
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 0 5px rgba(255, 250, 247, 0.8),
+        0 0 0 6px rgba(211, 157, 175, 0.45),
+        0 20px 45px rgba(151, 92, 115, 0.17);
+
+    overflow: hidden;
+}
+
+/* Decorative inner frame */
+.greeting::marker,
+.letter-section::marker,
+.promise-section::marker,
+.secret-section::marker {
+    display: none;
+}
+
+.greeting,
+.letter-section,
+.promise-section,
+.secret-section {
+    outline: 1px solid rgba(211, 157, 175, 0.4);
+    outline-offset: -13px;
+}
+
+/* Floral details */
+.greeting::before,
+.letter-section::before,
+.promise-section::before,
+.secret-section::before {
+    color: #c989a0;
+    font-size: 23px;
+    letter-spacing: 11px;
+    text-shadow: 0 3px 12px rgba(190, 120, 145, 0.25);
+}
+
+/* Headings */
+.greeting h1,
+.letter-section h2,
+.promise-section h2,
+.secret-section h2 {
+    text-shadow: 0 3px 15px rgba(190, 120, 145, 0.12);
+}
+
+/* Gentle paper-like hover */
+@media (hover: hover) {
+    .greeting,
+    .letter-section,
+    .promise-section,
+    .secret-section {
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .greeting:hover,
+    .letter-section:hover,
+    .promise-section:hover,
+    .secret-section:hover {
+        transform: translateY(-5px);
+        box-shadow:
+            0 0 0 5px rgba(255, 250, 247, 0.9),
+            0 0 0 6px rgba(211, 157, 175, 0.6),
+            0 25px 55px rgba(151, 92, 115, 0.22);
+    }
+}
+/* =====================================
+   FINAL BLUSH & ORNAMENTAL DETAILS
+===================================== */
+
+/* Pink blush paper */
+.greeting,
+.letter-section,
+.promise-section,
+.secret-section {
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(255, 190, 210, 0.32),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(247, 190, 207, 0.30),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255, 224, 233, 0.4),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #fff4f5,
+            #fff0f3,
+            #fff8f7
+        );
+
+    border-radius: 18px 5px 18px 5px;
+}
+
+/* Delicate curved inner frame */
+.greeting::after,
+.letter-section::after,
+.promise-section::after,
+.secret-section::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid rgba(202, 137, 158, 0.35);
+    border-radius: 45px 8px 45px 8px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Tiny ornamental corner flourishes */
+.greeting,
+.letter-section,
+.promise-section,
+.secret-section {
+    background-color: #fff1f4;
+}
+
+/* Keep content above the decorative layer */
+.greeting > *,
+.letter-section > *,
+.promise-section > *,
+.secret-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Elegant rose-gold decorative accents */
+.greeting::before,
+.letter-section::before,
+.promise-section::before,
+.secret-section::before {
+    color: #c77e98;
+    text-shadow:
+        0 2px 5px rgba(190, 110, 145, 0.15),
+        0 0 15px rgba(255, 190, 210, 0.5);
+}
+
+/* Soft pink text atmosphere */
+.letter-section p,
+.promise-section p,
+.greeting p:not(.eyebrow):not(.subtitle) {
+    color: #805767;
+}
+
+/* Refined section headings */
+.letter-section h2,
+.promise-section h2,
+.secret-section > h2 {
+    color: #b96885;
+    text-shadow: 0 3px 12px rgba(204, 130, 157, 0.14);
+}
+
+/* Mobile-friendly inner frame */
+@media (max-width: 600px) {
+    .greeting::after,
+    .letter-section::after,
+    .promise-section::after,
+    .secret-section::after {
+        inset: 9px;
+        border-radius: 28px 6px 28px 6px;
+    }
+}
